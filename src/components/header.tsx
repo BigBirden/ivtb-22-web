@@ -1,22 +1,47 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { href: "/", label: "Новая суммаризация" },
+  { href: "/summarize", label: "Последняя суммаризация" },
+  { href: "/history", label: "История" },
+];
 
 export const Header = () => {
+  const pathname = usePathname();
+
   return (
-    <header className="w-screen bg-gradient-to-r from-blue-50 to-indigo-50 shadow-sm border-b border-gray-200 flex justify-center items-center">
-      <nav className="flex flex-row gap-8 py-4">
-        <Link 
-          className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200" 
-          href="/summarize"
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
+        <Link
+          href="/"
+          className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground"
         >
-          New Summary
+          Summarise
         </Link>
-        <Link 
-          className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200" 
-          href="/history"
-        >
-          History
-        </Link>
-      </nav>
+        <nav className="flex flex-wrap items-center gap-2">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+
+            return (
+              <Button
+                key={item.href}
+                asChild
+                variant={isActive ? "default" : "ghost"}
+                size="sm"
+                className={cn(!isActive && "text-muted-foreground")}
+              >
+                <Link href={item.href}>{item.label}</Link>
+              </Button>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
 };

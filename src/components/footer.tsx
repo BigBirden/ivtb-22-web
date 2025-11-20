@@ -1,7 +1,12 @@
 export const Footer = () => {
   return (
-    <footer className="w-screen border-t border-gray-200 bg-gray-50 flex justify-center items-center text-gray-600 py-4 text-sm">
-      © Krasnoslobodtsev A.A. "Biggest Birb Inc."
+    <footer className="border-t border-border/80 bg-background/90">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 text-xs text-muted-foreground sm:text-sm">
+        <span>© 2025 Krasnoslobodtsev A.A.</span>
+        <span className="hidden sm:inline-flex items-center gap-2">
+          Создано в целях обучения
+        </span>
+      </div>
     </footer>
   );
 };
