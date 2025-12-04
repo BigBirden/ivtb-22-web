@@ -1,25 +1,51 @@
+// src/app/history/[id]/page.tsx (дополняем)
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-type HistoryItemPageProps = {
-  params: Promise<{ id: string }>;
-};
+export default function HistoryItem() {
+  const params = useParams();
+  const id = params.id as string;
+  const [detail, setDetail] = useState<{ url: string; summary: string } | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-const mockSummaries: Record<string, { url: string; summary: string }> = {
-  "1": {
-    url: "https://youtu.be/umamusume-talk",
-    summary: "Небольшое резюме видео про веселых аниме девочек-лошадок.",
-  },
-};
+  useEffect(() => {
+    if (id) {
+      fetchDetail(id);
+    }
+  }, [id]);
 
-export default async function HistoryItem({ params }: HistoryItemPageProps) {
-  const { id } = await params;
-  const detail = mockSummaries[id] ?? {
-    url: "https://youtu.be/example",
-    summary: "Пример сводки для этой записи.",
+  const fetchDetail = async (summaryId: string) => {
+    try {
+      const response = await fetch(`http://localhost:8000/api/summaries/${summaryId}`);
+      const data = await response.json();
+      setDetail({
+        url: data.url,
+        summary: data.summary,
+      });
+    } catch (error) {
+      console.error("Error fetching detail:", error);
+      setDetail({
+        url: "Ошибка загрузки",
+        summary: "Не удалось загрузить данные",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-[calc(100dvh-8rem)] items-center justify-center">
+        <div className="text-muted-foreground">Загрузка...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-[calc(100dvh-8rem)] w-full items-center justify-center px-4 py-12">
@@ -34,10 +60,10 @@ export default async function HistoryItem({ params }: HistoryItemPageProps) {
         <p className="rounded-lg border border-dashed border-border/60 bg-muted/30 p-4 text-sm text-muted-foreground sm:text-base">
           <span className="font-semibold text-foreground">Обработанный URL:</span>
           <br />
-          {detail.url}
+          {detail?.url}
         </p>
         <p className="rounded-lg border border-border/60 bg-background p-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {detail.summary}
+          {detail?.summary}
         </p>
       </div>
     </div>
