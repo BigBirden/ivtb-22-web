@@ -1,5 +1,30 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Project structure
+
+Project
+|   eslint.config.mjs
+|   next.config.ts
+|   package-lock.json
+|   package.json
+|   postcss.config.mjs
+|   README.md
+|   tsconfig.json
+|
++---public
+|       file.svg
+|       globe.svg
+|       next.svg
+|       vercel.svg
+|       window.svg
+|
+\---src
+    \---app
+            favicon.ico
+            globals.css
+            layout.tsx
+            page.tsx
+
 ## Getting Started
 
 First, run the development server:
