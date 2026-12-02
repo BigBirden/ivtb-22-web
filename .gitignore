@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sumarizator
+summarizator/__pycache__
+summarizator/.venv
+summarizator/downloads
